@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEVEN LIES AT PASAR MALAM — 12 scenes, 84 planted differences</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1100px 620px at 50% -8%, #3d2b63 0%, #191233 55%, #100b26 100%);
+    color: #f6f0ff; min-height: 100vh; overflow-x: hidden;
+  }
+  #wrap { width: 1264px; max-width: 99vw; margin: 0 auto; padding: 10px 8px 14px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif; font-size: 31px; letter-spacing: .06em;
+    color: #ffd166; text-shadow: 0 2px 0 #7a2e5a, 0 4px 14px rgba(0,0,0,.55); white-space: nowrap;
+  }
+  h1 .lies { color: #ef476f; }
+  #tagline { font-size: 13.5px; color: #cfc4f2; line-height: 1.35; }
+  #hud { display: flex; gap: 9px; align-items: stretch; margin: 10px 0 9px; }
+  .chip {
+    background: rgba(255,255,255,.08); border: 1.6px solid rgba(255,209,102,.4);
+    border-radius: 13px; padding: 6px 14px 7px; text-align: center; min-width: 104px;
+  }
+  .chip .lab { font-size: 10.5px; letter-spacing: .16em; color: #bdb0e8; text-transform: uppercase; }
+  .chip .val { font-size: 23px; font-weight: 800; line-height: 1.12; }
+  #chip-remain { background: #ef476f; border-color: #ffb3c6; min-width: 150px; }
+  #chip-remain .lab { color: #ffe3ec; }
+  #chip-remain .val { font-size: 27px; }
+  #chip-scene { flex: 1; text-align: left; }
+  #scene-name { font-family: Georgia, serif; font-size: 21px; font-weight: bold; color: #ffe9b0; }
+  #scene-place { font-size: 12.5px; color: #cfc4f2; }
+  #strikes { font-size: 21px; letter-spacing: 3px; }
+  #strikes .lost { opacity: .22; filter: grayscale(1); }
+  #timerbar { height: 13px; border-radius: 8px; background: rgba(255,255,255,.13); overflow: hidden; border: 1.4px solid rgba(255,255,255,.25); }
+  #timerfill { height: 100%; width: 100%; background: linear-gradient(90deg, #06d6a0, #ffd166); transition: width .25s linear; }
+  #timerfill.low { background: linear-gradient(90deg, #ef476f, #ff8fa3); }
+  #panels { display: flex; gap: 12px; margin-top: 9px; }
+  .panel { flex: 1; position: relative; border-radius: 16px; overflow: hidden; border: 3px solid rgba(255,209,102,.55); box-shadow: 0 12px 34px rgba(0,0,0,.5); cursor: crosshair; background: #1b2350; }
+  .panel.active { border-color: #ffd166; }
+  .panel svg { display: block; width: 100%; height: auto; }
+  .panel .which {
+    position: absolute; top: 8px; left: 10px; z-index: 3; background: rgba(16,10,34,.78);
+    padding: 3px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em;
+  }
+  .marker { position: absolute; z-index: 4; width: 58px; height: 58px; margin: -29px 0 0 -29px; pointer-events: none;
+    border: 4px solid #06d6a0; border-radius: 50%; box-shadow: 0 0 0 3px rgba(10,30,20,.55), inset 0 0 0 2px rgba(255,255,255,.5);
+    animation: pop .45s cubic-bezier(.2,1.8,.4,1); }
+  .marker b { position: absolute; right: -9px; top: -13px; background: #06d6a0; color: #07301f; width: 25px; height: 25px;
+    border-radius: 50%; display: grid; place-items: center; font-size: 14.5px; border: 2.4px solid #eafff6; }
+  @keyframes pop { 0% { transform: scale(2.1); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .wrongx { position: absolute; z-index: 5; font-size: 44px; font-weight: 900; color: #ef476f; margin: -26px 0 0 -15px;
+    text-shadow: 0 0 0 #fff, 2px 2px 0 rgba(0,0,0,.6); pointer-events: none; animation: shake .5s; }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px) rotate(-8deg); } 75% { transform: translateX(7px) rotate(8deg); } }
+  .hintring { position: absolute; z-index: 4; width: 150px; height: 150px; margin: -75px 0 0 -75px; pointer-events: none;
+    border: 4px dashed #ffd166; border-radius: 50%; animation: pulse 0.8s ease-in-out infinite alternate; }
+  @keyframes pulse { from { transform: scale(.86); opacity: .65; } to { transform: scale(1.05); opacity: 1; } }
+  #reticle { position: absolute; z-index: 6; width: 46px; height: 46px; margin: -23px 0 0 -23px; pointer-events: none;
+    border: 3px solid rgba(255,255,255,.92); border-radius: 50%; box-shadow: 0 0 0 2px rgba(20,10,40,.6); display: none; }
+  #reticle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; margin: -2.5px; background: #ffd166; border-radius: 50%; }
+  #below { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+  #dots { display: flex; gap: 6px; flex: 1; }
+  .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 12.5px; font-weight: 800;
+    background: rgba(255,255,255,.1); border: 1.8px solid rgba(255,255,255,.3); color: #cfc4f2; }
+  .dot.done { background: #06d6a0; color: #07301f; border-color: #b8ffe4; }
+  .dot.now { background: #ffd166; color: #4a2c00; border-color: #fff3c4; transform: scale(1.14); }
+  button {
+    font: inherit; font-weight: 800; font-size: 15px; border: 0; border-radius: 12px; cursor: pointer;
+    padding: 10px 18px; background: #ffd166; color: #4a2c00; box-shadow: 0 4px 0 #b57e14; transition: transform .08s;
+  }
+  button:hover { transform: translateY(-1px); }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #b57e14; }
+  button.ghost { background: rgba(255,255,255,.12); color: #f6f0ff; box-shadow: 0 4px 0 rgba(0,0,0,.4); }
+  button:disabled { opacity: .45; cursor: default; transform: none; }
+  #toast {
+    position: fixed; left: 50%; top: 118px; transform: translateX(-50%) translateY(-8px); z-index: 40;
+    background: rgba(22,14,44,.94); border: 2px solid #ffd166; color: #ffe9b0; font-weight: 800; font-size: 19px;
+    padding: 10px 26px; border-radius: 999px; opacity: 0; pointer-events: none; transition: all .25s; white-space: nowrap;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .overlay {
+    position: fixed; inset: 0; z-index: 30; display: none; place-items: center;
+    background: rgba(12,7,30,.66); backdrop-filter: blur(2.5px);
+  }
+  .overlay.show { display: grid; }
+  .card {
+    width: 880px; max-width: 96vw; max-height: 94vh; overflow: auto; text-align: center;
+    background: linear-gradient(165deg, #2c1e56, #1a1238); border: 3px solid #ffd166;
+    border-radius: 24px; padding: 28px 40px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.65);
+  }
+  .card h2 { font-family: Georgia, serif; font-size: 44px; color: #ffd166; letter-spacing: .05em; }
+  .card h2 .lies { color: #ef476f; }
+  .card p { font-size: 16.5px; line-height: 1.55; color: #e6defc; margin: 12px auto; max-width: 700px; }
+  .stats { display: flex; gap: 12px; justify-content: center; margin: 18px 0; flex-wrap: wrap; }
+  .stats .chip { min-width: 128px; }
+  .howto { display: flex; gap: 12px; justify-content: center; margin: 16px 0 6px; flex-wrap: wrap; }
+  .howto div { background: rgba(255,255,255,.07); border: 1.4px solid rgba(255,209,102,.35); border-radius: 14px; padding: 11px 15px; width: 196px; font-size: 13.5px; line-height: 1.45; color: #e6defc; }
+  .howto b { display: block; font-size: 15px; color: #ffe9b0; margin-bottom: 3px; }
+  #seedrow { margin-top: 15px; font-size: 13.5px; color: #bdb0e8; }
+  #seedrow input { font: inherit; width: 110px; padding: 6px 10px; border-radius: 9px; border: 1.6px solid rgba(255,209,102,.5); background: rgba(0,0,0,.3); color: #ffe9b0; text-align: center; }
+  .big { font-size: 20px; padding: 14px 38px; border-radius: 15px; margin-top: 14px; }
+  #keys { font-size: 12.5px; color: #a99ad8; margin-top: 9px; text-align: center; }
+  .floatscore { position: fixed; z-index: 45; font-weight: 900; font-size: 24px; color: #06d6a0; pointer-events: none;
+    text-shadow: 2px 2px 0 rgba(0,0,0,.55); animation: rise 1s ease-out forwards; }
+  @keyframes rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-56px); } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header>
+    <h1>SEVEN <span class="lies">LIES</span> AT PASAR MALAM</h1>
+    <div id="tagline">12 scenes · 84 planted differences · 3 wrong clicks ends the night.<br>
+    Two near-identical pictures — click every lie, on either side.</div>
+  </header>
+
+  <div id="hud">
+    <div class="chip" id="chip-scene">
+      <div class="lab" id="scene-count">Scene 1 / 12</div>
+      <div id="scene-name">Pasar Malam</div>
+      <div id="scene-place">the ferris-wheel gate</div>
+    </div>
+    <div class="chip" id="chip-remain">
+      <div class="lab">Differences left</div>
+      <div class="val"><span id="remain">7</span> <span style="font-size:15px">to find</span></div>
+    </div>
+    <div class="chip"><div class="lab">Found</div><div class="val" id="found">0 / 7</div></div>
+    <div class="chip"><div class="lab">Score</div><div class="val" id="score">0</div></div>
+    <div class="chip"><div class="lab">Time</div><div class="val" id="time">1:30</div></div>
+    <div class="chip"><div class="lab">Wrong clicks</div><div id="strikes">❤❤❤</div></div>
+  </div>
+  <div id="timerbar"><div id="timerfill"></div></div>
+
+  <div id="panels">
+    <div class="panel active" id="panel-left"><div class="which">◀ THE TRUTH</div><div id="svg-left"></div></div>
+    <div class="panel" id="panel-right"><div class="which">THE LIE ▶</div><div id="svg-right"></div></div>
+  </div>
+
+  <div id="below">
+    <div id="dots"></div>
+    <button id="btn-hint">💡 Hint (<span id="hints">3</span>)</button>
+    <button id="btn-pause" class="ghost">⏸ Pause</button>
+    <button id="btn-sound" class="ghost">🔊 Sound</button>
+    <button id="btn-restart" class="ghost">↺ New night</button>
+  </div>
+  <div id="keys">Mouse: click a difference on either picture · Keyboard: arrows / WASD move the ring, Tab switches picture,
+  Enter guesses, H hint, P pause, M mute · A wrong click costs 8 seconds and one heart.</div>
+</div>
+
+<div id="toast"></div>
+
+<div class="overlay show" id="ov-title">
+  <div class="card">
+    <h2>SEVEN <span class="lies">LIES</span><br>AT PASAR MALAM</h2>
+    <p>Every night-market picture in this game is lying to you <b>seven times</b>.
+    A lantern changes colour. A sign quietly re-spells itself. A cat turns around.
+    Find all <b>84 differences</b> across <b>12 scenes</b> — before the clock, or your three hearts, run out.</p>
+    <div class="howto">
+      <div><b>👀 Spot it</b>Compare the truth (left) with the lie (right). Click the difference on either picture.</div>
+      <div><b>❤ Three hearts</b>A wrong click costs 8 seconds and a heart. Lose all three and the night ends.</div>
+      <div><b>🔥 Streaks pay</b>Fast finds chain a ×2…×5 multiplier. Hints ring the neighbourhood, never the answer.</div>
+      <div><b>🌙 It gets subtler</b>Later scenes lie in shades, nudges and half-sizes instead of vanishings.</div>
+    </div>
+    <button class="big" id="btn-start">▶ Start the night</button>
+    <div id="seedrow">Seed <input id="seed-input" inputmode="numeric"> — same seed, same lies. Share it and race a friend.</div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-clear">
+  <div class="card">
+    <h2 id="clear-title">Scene clear!</h2>
+    <p id="clear-text"></p>
+    <div class="stats" id="clear-stats"></div>
+    <button class="big" id="btn-next">Next scene ▶</button>
+  </div>
+</div>
+
+<div class="overlay" id="ov-end">
+  <div class="card">
+    <h2 id="end-title">The night is yours</h2>
+    <p id="end-text"></p>
+    <div class="stats" id="end-stats"></div>
+    <button class="big" id="btn-again">↺ Play another night</button>
+    <div id="seedrow">Seed <b id="end-seed"></b> — send it to a friend; their 84 lies will match yours.</div>
+  </div>
+</div>
+
+<div class="overlay" id="ov-pause">
+  <div class="card">
+    <h2>Paused</h2>
+    <p>The lanterns wait. So do the lies.</p>
+    <button class="big" id="btn-resume">▶ Keep hunting</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
